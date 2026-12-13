@@ -296,7 +296,7 @@ function App() {
                 <div className="experience-copy">
                   <small>Expérience professionnelle</small>
                   <strong>Développeur back-end / full stack (stage) · E-Cash Guinée</strong>
-                  <small>Août – novembre 2026</small>
+                  <small>Août – octobre 2026</small>
                   <ul className="experience-points">
                     <li>API de transactions MTN Mobile Money sécurisée par authentification mutuelle (mTLS) et listes de révocation de certificats.</li>
                     <li>Dispatcher USSD qui oriente les sessions MTN vers plusieurs services.</li>
