@@ -7,13 +7,14 @@ import {
   ClipboardList,
   Download,
   Github,
-  LayoutDashboard,
   Linkedin,
   Mail,
   MapPin,
   Menu,
   Smartphone,
   Sparkles,
+  ShieldCheck,
+  Award,
   Workflow,
   X,
 } from 'lucide-react';
@@ -33,20 +34,23 @@ const navigation = [
 
 const skills = [
   { category: 'Interfaces web', items: ['Angular', 'Angular Material', 'PrimeNG'] },
-  { category: 'Applications côté serveur', items: ['Node.js', 'Laravel', 'PostgreSQL', 'MySQL'] },
+  { category: 'Applications côté serveur', items: ['Node.js', 'Express', 'Laravel', 'PostgreSQL', 'MySQL', 'SQL Server'] },
   { category: 'Applications mobiles', items: ['Flutter'] },
+  { category: 'Sécurité & blockchain', items: ['mTLS & certificats', 'Hyperledger Fabric', 'Réseaux (Cisco)'] },
+  { category: 'Intégrations', items: ['API MTN MoMo', 'USSD', 'PostGIS'] },
+  { category: 'DevOps & qualité', items: ['Docker', 'GitHub Actions', 'SonarQube', 'Semgrep'] },
 ];
 
 const services = [
   {
-    icon: LayoutDashboard,
-    title: 'Interfaces web',
-    description: 'Des interfaces claires, accessibles et adaptées à tous les écrans.',
-  },
-  {
     icon: Code2,
     title: 'Développement web',
-    description: 'Des applications robustes, rapides et pensées pour évoluer.',
+    description: 'Des interfaces claires et des API robustes, rapides et pensées pour évoluer.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Sécurité & protection des données',
+    description: 'Des échanges authentifiés (mTLS, certificats), des accès maîtrisés et des données personnelles protégées dès la conception.',
   },
   {
     icon: Smartphone,
@@ -60,11 +64,22 @@ const services = [
   },
 ];
 
-const projects = [
+type Project = {
+  number: string;
+  title: string;
+  description: string;
+  technologies: string[];
+  icon: typeof Code2;
+  link?: string;
+};
+
+const GITHUB_URL = 'https://github.com/Cecedjibrilpricemou/Cecedjibrilpricemou';
+
+const projects: Project[] = [
   {
     number: '01',
-    title: 'DevStage',
-    description: 'Une plateforme dédiée à l’insertion professionnelle, qui aide les étudiants à trouver des stages et les entreprises à publier leurs offres.',
+    title: 'Nimba Jobs',
+    description: 'Une plateforme dédiée à l’insertion professionnelle, qui aide les étudiants et jeunes diplômés à trouver des stages et des emplois, et les entreprises à publier leurs offres.',
     technologies: ['Laravel', 'Angular'],
     icon: BriefcaseBusiness,
   },
@@ -77,27 +92,21 @@ const projects = [
   },
   {
     number: '03',
-    title: 'BaoBaoHealth',
-    description: 'Un service numérique qui rapproche patients, hôpitaux et pharmacies pour simplifier l’accès aux établissements et aux services de santé.',
+    title: 'OmniCare',
+    description: 'Un service numérique qui rapproche patients, hôpitaux et pharmacies pour simplifier l’accès aux établissements et aux services de santé. En ligne.',
     technologies: ['Node.js', 'Angular'],
     icon: Smartphone,
+    link: 'https://omnicare.pariso.tech',
   },
   {
     number: '04',
-    title: 'Suivi sécurisé des biens fonciers',
-    description: 'Une application visant à sécuriser l’information sur les terrains et à rendre les transactions immobilières plus transparentes en Guinée.',
-    technologies: ['Node.js', 'Angular'],
-    icon: LayoutDashboard,
+    title: 'M’mabokhi',
+    description: 'Une plateforme de sécurisation foncière par la blockchain : registre des terrains infalsifiable, cartographie des parcelles et vérification des titres par QR code, pour des transactions plus transparentes en Guinée. Mémoire de fin d’études noté 8,68/10.',
+    technologies: ['Hyperledger Fabric', 'Angular', 'Node.js', 'PostGIS', 'QR code'],
+    icon: ShieldCheck,
   },
   {
     number: '05',
-    title: 'EduSmart GN',
-    description: 'Une plateforme de gestion scolaire qui réunit le suivi des élèves, des notes et des présences, ainsi que la gestion des bulletins et des paiements.',
-    technologies: ['Angular', 'Node.js'],
-    icon: Code2,
-  },
-  {
-    number: '06',
     title: 'Forum académique',
     description: 'Une application mobile conçue pour faciliter les échanges et le partage de connaissances entre étudiants et enseignants.',
     technologies: ['Flutter'],
@@ -171,12 +180,13 @@ function App() {
         <section className="hero section" id="home">
           <div className="hero-grid shell">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> Développeur web, mobile & DevOps</p>
+              <p className="eyebrow"><span className="eyebrow-line" /> Développeur full stack · Sécurité & DevOps</p>
               <h1>Je transforme vos idées en <span>expériences digitales.</span></h1>
               <p className="hero-description">
-                Je suis Pricemou Cece Djibril, développeur web et mobile basé à Conakry.
-                Je conçois des applications utiles et performantes, puis automatise leur
-                vérification et leur livraison grâce à Docker et aux workflows CI/CD.
+                Je suis Pricemou Cece Djibril, développeur full stack basé à Conakry.
+                Je conçois des applications utiles et performantes, en veillant à la sécurité
+                des échanges et à la protection des données, puis automatise leur vérification
+                et leur livraison grâce à Docker et aux workflows CI/CD.
               </p>
               <div className="hero-devops">
                 <Workflow size={16} />
@@ -186,10 +196,10 @@ function App() {
                 <a className="button button-primary" href="#contact">
                   Parlons de votre projet <ArrowUpRight size={18} />
                 </a>
-                <a className="button button-outline" href={cvEn} download="Pricemou-CV.pdf">
+                <a className="button button-outline" href={cvFr} download="Pricemou-CV-FR.pdf">
                   <Download size={17} /> Télécharger mon CV
                 </a>
-                  <a className="button button-outline" href={cvFr} download="Pricemou-CV.pdf">
+                <a className="button button-outline" href={cvEn} download="Pricemou-CV-EN.pdf">
                   <Download size={17} /> Download my CV
                 </a>
               </div>
@@ -264,33 +274,47 @@ function App() {
               <p className="eyebrow"><span className="eyebrow-line" /> À propos</p>
               <h2>Un développeur engagé, <span>des solutions qui ont du sens.</span></h2>
               <p>
-                En fin de cycle d’études en génie informatique, je me passionne pour la création
-                d’écosystèmes numériques. Mon parcours m’a permis d’acquérir de solides bases
-                en ingénierie logicielle et de les mettre au service de projets concrets.
+                Diplômé en génie informatique, je me passionne pour la création d’écosystèmes
+                numériques. Mon parcours m’a permis d’acquérir de solides bases en ingénierie
+                logicielle et de les mettre au service de projets concrets, comme M’mabokhi,
+                ma plateforme foncière sur blockchain.
               </p>
               <p>
                 J’aime transformer des idées complexes en expériences simples, performantes et
-                accessibles. Je m’intéresse aussi aux pratiques DevOps : automatiser les
-                vérifications et les livraisons pour rendre le développement plus fiable et fluide.
+                accessibles. Je m’oriente vers le développement sécurisé et la protection des
+                données, et j’applique les pratiques DevOps pour automatiser les vérifications
+                et les livraisons.
               </p>
               <div className="expertise-list">
                 <span><i>✓</i> Design responsive</span>
                 <span><i>✓</i> Applications web & mobiles</span>
-                <span><i>✓</i> Performance & qualité</span>
+                <span><i>✓</i> Sécurité des échanges</span>
                 <span><i>✓</i> Expérience utilisateur</span>
               </div>
               <div className="experience-card">
                 <span className="experience-icon"><BriefcaseBusiness size={18} /></span>
                 <div className="experience-copy">
                   <small>Expérience professionnelle</small>
-                  <strong>Stagiaire développeur web · Ecash</strong>
-                  <small>Août – novembre</small>
-                  <p>
-                    Participation à la conception de projets et aux travaux sur l’authentification
-                    des services entre entreprises. Une expérience qui m’a permis d’approfondir
-                    mes compétences et de mieux comprendre les enjeux de collaboration et de
-                    sécurité dans les applications.
-                  </p>
+                  <strong>Développeur back-end / full stack (stage) · E-Cash Guinée</strong>
+                  <small>Août – novembre 2026</small>
+                  <ul className="experience-points">
+                    <li>API de transactions MTN Mobile Money sécurisée par authentification mutuelle (mTLS) et listes de révocation de certificats.</li>
+                    <li>Dispatcher USSD qui oriente les sessions MTN vers plusieurs services.</li>
+                    <li>Parcours USSD de souscription d’assurance automobile pour l’assureur Lanala.</li>
+                  </ul>
+                  <div className="experience-tags">
+                    <span>Node.js</span><span>Express</span><span>MySQL</span><span>SQL Server</span><span>mTLS</span>
+                  </div>
+                </div>
+              </div>
+              <div className="experience-card">
+                <span className="experience-icon"><Award size={18} /></span>
+                <div className="experience-copy">
+                  <small>Certifications · Cisco Networking Academy</small>
+                  <strong>Introduction to Cybersecurity</strong>
+                  <small>Septembre 2026</small>
+                  <strong className="experience-second">Networking Basics</strong>
+                  <small>Octobre 2026</small>
                 </div>
               </div>
             </div>
@@ -348,10 +372,10 @@ function App() {
                 <p className="eyebrow"><span className="eyebrow-line" /> Sélection de projets</p>
                 <h2>Des idées devenues<br /><span>réalisations.</span></h2>
               </div>
-              <p>Des solutions numériques pensées pour répondre à des besoins concrets dans les domaines de l’emploi, de la santé, de l’éducation et du foncier.</p>
+              <p>Des solutions numériques pensées pour répondre à des besoins concrets dans les domaines de l’emploi, de la santé, du foncier et de l’éducation.</p>
             </div>
             <div className="project-grid">
-              {projects.map(({ number, title, description, technologies, icon: Icon }) => (
+              {projects.map(({ number, title, description, technologies, icon: Icon, link }) => (
                 <article className="project-card scroll-reveal" key={number}>
                   <div className="project-art">
                     <span className="project-number">{number} / {String(projects.length).padStart(2, '0')}</span>
@@ -359,10 +383,10 @@ function App() {
                     <span className="project-art-orbit" />
                     <a
                       className="project-arrow"
-                      href="https://github.com/Cecedjibrilpricemou/Cecedjibrilpricemou"
+                      href={link ?? GITHUB_URL}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Découvrir ${title} sur mon profil GitHub`}
+                      aria-label={link ? `Voir ${title} en ligne` : `Découvrir ${title} sur mon profil GitHub`}
                     >
                       <ArrowUpRight size={19} />
                     </a>
@@ -370,6 +394,11 @@ function App() {
                   <div className="project-content">
                     <h3>{title}</h3>
                     <p>{description}</p>
+                    {link && (
+                      <a className="project-live-link" href={link} target="_blank" rel="noreferrer">
+                        {link.replace('https://', '')} <ArrowUpRight size={13} />
+                      </a>
+                    )}
                     {technologies && (
                       <div className="project-tags">
                         {technologies.map((technology) => <span key={technology}>{technology}</span>)}

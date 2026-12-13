@@ -1371,3 +1371,51 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Expérience, certifications et liens de projets */
+.experience-card {
+  align-items: flex-start;
+}
+
+.experience-points {
+  max-width: 520px;
+  margin: 10px 0 0;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.experience-tags span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--teal-pale);
+  color: var(--teal-dark);
+  font-size: 10px;
+}
+
+.experience-copy .experience-second {
+  margin-top: 10px;
+}
+
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-live-link:hover {
+  text-decoration: underline;
+}
